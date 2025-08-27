@@ -1,0 +1,987 @@
+<!DOCTYPE html> 
+<html lang="es"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>TecnoMóvil - Lo último en telefonía</title> 
+    <style> 
+        /* Estilos generales */ 
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+        } 
+         
+        :root { 
+            --cris-primary: #ff3e6c; 
+            --cris-secondary: #ff9c00; 
+            --cris-accent: #00c2a8; 
+            --cris-dark: #333333; 
+            --cris-light: #f8f9fa; 
+            --cris-gradient: linear-gradient(135deg, #ff3e6c, #ff9c00); 
+            --cris-gradient-reverse: linear-gradient(135deg, #ff9c00, #ff3e6c); 
+        } 
+         
+        body { 
+            background-color: var(--cris-light); 
+            color: var(--cris-dark); 
+            line-height: 1.6; 
+        } 
+         
+        .container { 
+            width: 90%; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+        } 
+         
+        /* Header y navegación */ 
+        header { 
+            background: var(--cris-gradient); 
+            color: white; 
+            padding: 20px 0; 
+            position: sticky; 
+            top: 0; 
+            z-index: 100; 
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); 
+        } 
+         
+        .header-content { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        } 
+         
+        .logo { 
+            font-size: 28px; 
+            font-weight: bold; 
+            display: flex; 
+            align-items: center; 
+        } 
+         
+        .logo i { 
+            margin-right: 10px; 
+            font-size: 32px; 
+        } 
+         
+        nav ul { 
+            display: flex; 
+            list-style: none; 
+        } 
+         
+        nav ul li { 
+            margin-left: 25px; 
+        } 
+         
+        nav ul li a { 
+            color: white; 
+            text-decoration: none; 
+            font-weight: 500; 
+            transition: color 0.3s; 
+            position: relative; 
+            padding: 5px 0; 
+        } 
+         
+        nav ul li a:after { 
+            content: ''; 
+            position: absolute; 
+            width: 0; 
+            height: 2px; 
+            background: white; 
+            left: 0; 
+            bottom: 0; 
+            transition: width 0.3s; 
+        } 
+         
+        nav ul li a:hover:after { 
+            width: 100%; 
+        } 
+         
+        /* Hero Section */ 
+        .hero { 
+            background: url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?ixlib=rb
+1.2.1&auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover; 
+            height: 500px; 
+            display: flex; 
+            align-items: center; 
+            color: white; 
+            text-align: center; 
+            position: relative; 
+        } 
+         
+        .hero:before { 
+            content: ''; 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: rgba(0, 0, 0, 0.6); 
+        } 
+         
+        .hero-content { 
+            position: relative; 
+            max-width: 800px; 
+            margin: 0 auto; 
+            padding: 20px; 
+        } 
+         
+        .hero h1 { 
+            font-size: 48px; 
+            margin-bottom: 20px; 
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5); 
+        } 
+         
+        .hero p { 
+            font-size: 20px; 
+            margin-bottom: 30px; 
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5); 
+        } 
+         
+        .btn { 
+            display: inline-block; 
+            background: var(--cris-accent); 
+            color: white; 
+            padding: 12px 30px; 
+            border-radius: 30px; 
+            text-decoration: none; 
+            font-weight: bold; 
+            transition: all 0.3s; 
+            border: 2px solid var(--cris-accent); 
+            cursor: pointer; 
+        } 
+         
+        .btn:hover { 
+            background: transparent; 
+            color: var(--cris-accent); 
+            transform: translateY(-3px); 
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1); 
+        } 
+         
+        /* Sección de características */ 
+        .features { 
+            padding: 80px 0; 
+            background: white; 
+        } 
+         
+        .section-title { 
+            text-align: center; 
+            margin-bottom: 50px; 
+            color: var(--cris-dark); 
+            font-size: 36px; 
+            position: relative; 
+            padding-bottom: 15px; 
+        } 
+         
+        .section-title:after { 
+            content: ''; 
+            position: absolute; 
+            width: 80px; 
+            height: 3px; 
+            background: var(--cris-primary); 
+            bottom: 0; 
+            left: 50%; 
+            transform: translateX(-50%); 
+        } 
+         
+        .features-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 30px; 
+        } 
+         
+        .feature-card { 
+            background: #f8f9fa; 
+            padding: 30px; 
+            border-radius: 10px; 
+            text-align: center; 
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); 
+            transition: transform 0.3s, box-shadow 0.3s; 
+        } 
+         
+        .feature-card:hover { 
+            transform: translateY(-10px); 
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1); 
+        } 
+         
+        .feature-card i { 
+            font-size: 50px; 
+            color: var(--cris-primary); 
+            margin-bottom: 20px; 
+        } 
+         
+        .feature-card h3 { 
+            margin-bottom: 15px; 
+            color: var(--cris-dark); 
+        } 
+         
+        /* Sección de productos */ 
+        .products { 
+            padding: 80px 0; 
+            background: #f8f9fa; 
+        } 
+         
+        .products-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 30px; 
+        } 
+         
+        .product-card { 
+            background: white; 
+            border-radius: 10px; 
+            overflow: hidden; 
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); 
+            transition: transform 0.3s; 
+            position: relative; 
+        } 
+         
+        .product-card:hover { 
+            transform: translateY(-10px); 
+        } 
+         
+        .product-badge { 
+            position: absolute; 
+            top: 10px; 
+            right: 10px; 
+            background: var(--cris-primary); 
+            color: white; 
+            padding: 5px 10px; 
+            border-radius: 20px; 
+            font-size: 12px; 
+            font-weight: bold; 
+            z-index: 10; 
+        } 
+         
+        .product-img { 
+            height: 250px; 
+            overflow: hidden; 
+        } 
+         
+        .product-img img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            transition: transform 0.5s; 
+        } 
+         
+        .product-card:hover .product-img img { 
+            transform: scale(1.1); 
+        } 
+         
+        .product-info { 
+            padding: 20px; 
+        } 
+         
+        .product-info h3 { 
+            margin-bottom: 10px; 
+            color: var(--cris-dark); 
+        } 
+         
+        .product-price { 
+            font-size: 22px; 
+            color: var(--cris-primary); 
+            font-weight: bold; 
+            margin: 10px 0; 
+        } 
+         
+        .product-price .old-price { 
+            font-size: 16px; 
+            color: #999; 
+            text-decoration: line-through; 
+            margin-right: 10px; 
+        } 
+         
+        .product-features { 
+            margin: 15px 0; 
+            color: #7f8c8d; 
+        } 
+         
+        .product-features li { 
+            margin-bottom: 5px; 
+            list-style-type: none; 
+            position: relative; 
+            padding-left: 20px; 
+        } 
+         
+        .product-features li:before { 
+            content: '✓'; 
+            position: absolute; 
+            left: 0; 
+            color: var(--cris-accent); 
+        } 
+         
+        /* Filtros de productos */ 
+        .product-filters { 
+            display: flex; 
+            justify-content: center; 
+            flex-wrap: wrap; 
+            gap: 15px; 
+            margin-bottom: 40px; 
+        } 
+         
+        .filter-btn { 
+            padding: 8px 20px; 
+            background: white; 
+            border: 1px solid #ddd; 
+            border-radius: 30px; 
+            cursor: pointer; 
+            transition: all 0.3s; 
+        } 
+         
+        .filter-btn.active, .filter-btn:hover { 
+            background: var(--cris-gradient); 
+            color: white; 
+            border-color: transparent; 
+        } 
+         
+        /* Sección de comparativa */ 
+        .comparison { 
+            padding: 80px 0; 
+            background: white; 
+        } 
+         
+        .comparison-table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 30px; 
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); 
+            border-radius: 10px; 
+            overflow: hidden; 
+        } 
+         
+        .comparison-table th, .comparison-table td { 
+            padding: 15px; 
+            text-align: center; 
+            border: 1px solid #e0e0e0; 
+        } 
+         
+        .comparison-table th { 
+            background: var(--cris-primary); 
+            color: white; 
+            font-weight: 500; 
+        } 
+         
+        .comparison-table tr:nth-child(even) { 
+            background: #f8f9fa; 
+        } 
+         
+        .comparison-table tr:hover { 
+            background: rgba(255, 158, 108, 0.1); 
+        } 
+         
+        /* Sección de contacto */ 
+        .contact { 
+            padding: 80px 0; 
+            background: #f8f9fa; 
+        } 
+         
+        .contact-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 40px; 
+        } 
+         
+        .contact-info { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 10px; 
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); 
+        } 
+         
+        .contact-info h3 { 
+            margin-bottom: 20px; 
+            color: var(--cris-dark); 
+        } 
+         
+        .contact-info p { 
+            margin-bottom: 15px; 
+            display: flex; 
+            align-items: center; 
+        } 
+         
+        .contact-info i { 
+            margin-right: 10px; 
+            color: var(--cris-primary); 
+            font-size: 20px; 
+        } 
+         
+        .contact-form { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 10px; 
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); 
+        } 
+         
+        .form-group { 
+            margin-bottom: 20px; 
+        } 
+         
+        .form-group label { 
+            display: block; 
+            margin-bottom: 5px; 
+            font-weight: 500; 
+            color: var(--cris-dark); 
+        } 
+         
+        .form-group input, .form-group textarea { 
+            width: 100%; 
+            padding: 12px; 
+            border: 1px solid #ddd; 
+            border-radius: 5px; 
+            font-size: 16px; 
+            transition: border-color 0.3s; 
+        } 
+         
+        .form-group input:focus, .form-group textarea:focus { 
+            border-color: var(--cris-primary); 
+            outline: none; 
+        } 
+         
+        .form-group textarea { 
+            min-height: 150px; 
+            resize: vertical; 
+        } 
+         
+        /* Footer */ 
+        footer { 
+            background: var(--cris-dark); 
+            color: white; 
+            padding: 50px 0 20px; 
+        } 
+         
+        .footer-content { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 30px; 
+            margin-bottom: 30px; 
+        } 
+         
+        .footer-section h3 { 
+            margin-bottom: 20px; 
+            font-size: 20px; 
+            position: relative; 
+            padding-bottom: 10px; 
+        } 
+         
+        .footer-section h3:after { 
+            content: ''; 
+            position: absolute; 
+            width: 50px; 
+            height: 2px; 
+            background: var(--cris-primary); 
+            bottom: 0; 
+            left: 0; 
+        } 
+         
+        .footer-links { 
+            list-style: none; 
+        } 
+         
+        .footer-links li { 
+            margin-bottom: 10px; 
+        } 
+         
+        .footer-links a { 
+            color: #ecf0f1; 
+            text-decoration: none; 
+            transition: color 0.3s; 
+        } 
+         
+        .footer-links a:hover { 
+            color: var(--cris-primary); 
+        } 
+         
+        .social-icons { 
+            display: flex; 
+            gap: 15px; 
+            margin-top: 20px; 
+        } 
+         
+        .social-icons a { 
+            display: inline-block; 
+            width: 40px; 
+            height: 40px; 
+            background: #444; 
+            border-radius: 50%; 
+            color: white; 
+            text-align: center; 
+            line-height: 40px; 
+            transition: background 0.3s, transform 0.3s; 
+        } 
+         
+        .social-icons a:hover { 
+            background: var(--cris-primary); 
+            transform: translateY(-3px); 
+        } 
+         
+        .copyright { 
+            text-align: center; 
+            padding-top: 20px; 
+            border-top: 1px solid #444; 
+            font-size: 14px; 
+        } 
+         
+        /* Botón de scroll to top */ 
+        .scroll-top { 
+            position: fixed; 
+            bottom: 30px; 
+            right: 30px; 
+            width: 50px; 
+            height: 50px; 
+            background: var(--cris-gradient); 
+            color: white; 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            cursor: pointer; 
+            opacity: 0; 
+            visibility: hidden; 
+            transition: all 0.3s; 
+            z-index: 99; 
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); 
+        } 
+         
+        .scroll-top.active { 
+            opacity: 1; 
+            visibility: visible; 
+        } 
+         
+        .scroll-top:hover { 
+            transform: translateY(-5px); 
+        } 
+         
+        /* Responsive */ 
+        @media (max-width: 768px) { 
+            .header-content { 
+                flex-direction: column; 
+                text-align: center; 
+            } 
+             
+            nav ul { 
+                margin-top: 20px; 
+                flex-wrap: wrap; 
+                justify-content: center; 
+            } 
+             
+            nav ul li { 
+                margin: 0 10px 10px; 
+            } 
+             
+            .hero h1 { 
+                font-size: 36px; 
+            } 
+             
+            .hero p { 
+                font-size: 18px; 
+            } 
+             
+            .comparison-table { 
+                font-size: 14px; 
+            } 
+             
+            .comparison-table th, .comparison-table td { 
+                padding: 10px 5px; 
+            } 
+        } 
+         
+        @media (max-width: 480px) { 
+            .hero h1 { 
+                font-size: 28px; 
+            } 
+             
+            .hero p { 
+                font-size: 16px; 
+            } 
+             
+            .section-title { 
+                font-size: 28px; 
+            } 
+             
+            .product-filters { 
+                gap: 10px; 
+            } 
+             
+            .filter-btn { 
+                padding: 6px 15px; 
+                font-size: 14px; 
+            } 
+        } 
+    </style> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"> 
+</head> 
+<body> 
+    <!-- Header --> 
+    <header> 
+        <div class="container header-content"> 
+            <div class="logo"> 
+                <i class="fas fa-mobile-alt"></i> 
+                TecnoMóvil 
+            </div> 
+            <nav> 
+                <ul> 
+                    <li><a href="#">Inicio</a></li> 
+                    <li><a href="#products">Productos</a></li> 
+                    <li><a href="#comparison">Comparar</a></li> 
+                    <li><a href="#offers">Ofertas</a></li> 
+                    <li><a href="#contact">Contacto</a></li> 
+                </ul> 
+            </nav> 
+        </div> 
+    </header> 
+ 
+    <!-- Hero Section --> 
+    <section class="hero"> 
+        <div class="hero-content"> 
+            <h1>Descubre el smartphone perfecto para ti</h1> 
+            <p>Encuentra las mejores marcas con los precios más competitivos del mercado</p> 
+            <a href="#products" class="btn">Ver catálogo</a> 
+        </div> 
+    </section> 
+ 
+    <!-- Características --> 
+    <section class="features"> 
+        <div class="container"> 
+            <h2 class="section-title">Nuestras Ventajas</h2> 
+            <div class="features-grid"> 
+                <div class="feature-card"> 
+                    <i class="fas fa-shipping-fast"></i> 
+                    <h3>Envío Gratis</h3> 
+                    <p>Recibe tu pedido en 24/48h sin coste adicional</p> 
+                </div> 
+                <div class="feature-card"> 
+                    <i class="fas fa-shield-alt"></i> 
+                    <h3>Garantía Extendida</h3> 
+                    <p>Disfruta de 2 años de garantía en todos nuestros productos</p> 
+                </div> 
+                <div class="feature-card"> 
+                    <i class="fas fa-undo"></i> 
+                    <h3>Devoluciones</h3> 
+                    <p>30 días para cambiar de opinión sin complicaciones</p> 
+                </div> 
+            </div> 
+        </div> 
+    </section> 
+ 
+    <!-- Productos --> 
+    <section class="products" id="products"> 
+        <div class="container"> 
+            <h2 class="section-title">Nuestros Teléfonos</h2> 
+             
+            <div class="product-filters"> 
+                <button class="filter-btn active" data-filter="all">Todos</button> 
+                <button class="filter-btn" data-filter="premium">Premium</button> 
+                <button class="filter-btn" data-filter="gama-media">Gama Media</button> 
+                <button class="filter-btn" data-filter="economico">Económicos</button> 
+            </div> 
+             
+            <div class="products-grid"> 
+                <!-- iPhone 13 Pro --> 
+                <div class="product-card" data-category="premium"> 
+                    <div class="product-badge">Premium</div> 
+                    <div class="product-img"> 
+                        <img src="https://images.unsplash.com/photo-1611791484670-ce19b801d192?ixlib=rb
+1.2.1&auto=format&fit=crop&w=600&q=80" alt="iPhone 13 Pro"> 
+                    </div> 
+                    <div class="product-info"> 
+                        <h3>iPhone 13 Pro</h3> 
+                        <div class="product-price"> 
+                            <span class="old-price">€1.249,00</span> 
+                            €1.149,00 
+                        </div> 
+                        <ul class="product-features"> 
+                            <li>Pantalla Super Retina XDR de 6.1"</li> 
+                            <li>Chip A15 Bionic</li> 
+                            <li>Sistema de triple cámara</li> 
+                            <li>Hasta 28 horas de reproducción de video</li> 
+                        </ul> 
+                        <a href="#" class="btn">Comprar ahora</a> 
+                    </div> 
+                </div> 
+                 
+                <!-- Samsung Galaxy S22 --> 
+                <div class="product-card" data-category="premium"> 
+                    <div class="product-badge">Nuevo</div> 
+                    <div class="product-img"> 
+                        <img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?ixlib=rb
+1.2.1&auto=format&fit=crop&w=600&q=80" alt="Samsung Galaxy S22"> 
+                    </div> 
+                    <div class="product-info"> 
+                        <h3>Samsung Galaxy S22</h3> 
+                        <div class="product-price"> 
+                            <span class="old-price">€999,00</span> 
+                            €899,00 
+                        </div> 
+                        <ul class="product-features"> 
+                            <li>Pantalla Dynamic AMOLED 2X de 6.1"</li> 
+                            <li>Procesador Snapdragon 8 Gen 1</li> 
+                            <li>Sistema de triple cámara de 50MP</li> 
+                            <li>Batería de 3700 mAh</li> 
+                        </ul> 
+                        <a href="#" class="btn">Comprar ahora</a> 
+                    </div> 
+                </div> 
+                 
+                <!-- Google Pixel 6 --> 
+                <div class="product-card" data-category="gama-media"> 
+                    <div class="product-badge">Oferta</div> 
+                    <div class="product-img"> 
+                        <img src="https://images.unsplash.com/photo-1634302006941-92cdc6292e1c?ixlib=rb
+1.2.1&auto=format&fit=crop&w=600&q=80" alt="Google Pixel 6"> 
+                    </div> 
+                    <div class="product-info"> 
+                        <h3>Google Pixel 6</h3> 
+                        <div class="product-price"> 
+                            <span class="old-price">€649,00</span> 
+                            €599,00 
+                        </div> 
+                        <ul class="product-features"> 
+                            <li>Pantalla OLED de 6.4"</li> 
+                            <li>Tensor, el chip de Google</li> 
+                            <li>Cámara de 50 MP con OIS</li> 
+                            <li>Batería que dura más de 24 horas</li> 
+                        </ul> 
+                        <a href="#" class="btn">Comprar ahora</a> 
+                    </div> 
+                </div> 
+                 
+                <!-- Xiaomi Redmi Note 11 --> 
+                <div class="product-card" data-category="economico"> 
+                    <div class="product-badge">Popular</div> 
+                    <div class="product-img"> 
+                        <img src="https://images.unsplash.com/photo-1641989585855-7e5142f93159?ixlib=rb
+1.2.1&auto=format&fit=crop&w=600&q=80" alt="Xiaomi Redmi Note 11"> 
+                    </div> 
+                    <div class="product-info"> 
+                        <h3>Xiaomi Redmi Note 11</h3> 
+                        <div class="product-price">€229,00</div> 
+                        <ul class="product-features"> 
+                            <li>Pantalla AMOLED de 6.43"</li> 
+                            <li>Snapdragon 680</li> 
+                            <li>Cuádruple cámara de 50MP</li> 
+                            <li>Batería de 5000 mAh</li> 
+                        </ul> 
+                        <a href="#" class="btn">Comprar ahora</a> 
+                    </div> 
+                </div> 
+            </div> 
+        </div> 
+    </section> 
+ 
+    <!-- Sección de comparativa --> 
+    <section class="comparison" id="comparison"> 
+        <div class="container"> 
+            <h2 class="section-title">Comparativa de Modelos</h2> 
+            <table class="comparison-table"> 
+                <thead> 
+                    <tr> 
+                        <th>Característica</th> 
+                        <th>iPhone 13 Pro</th> 
+                        <th>Samsung Galaxy S22</th> 
+                        <th>Google Pixel 6</th> 
+                        <th>Xiaomi Redmi Note 11</th> 
+                    </tr> 
+                </thead> 
+                <tbody> 
+                    <tr> 
+                        <td>Pantalla</td> 
+                        <td>6.1" Super Retina XDR</td> 
+                        <td>6.1" Dynamic AMOLED 2X</td> 
+                        <td>6.4" OLED</td> 
+                        <td>6.43" AMOLED</td> 
+                    </tr> 
+                    <tr> 
+                        <td>Procesador</td> 
+                        <td>A15 Bionic</td> 
+                        <td>Snapdragon 8 Gen 1</td> 
+                        <td>Google Tensor</td> 
+                        <td>Snapdragon 680</td> 
+                    </tr> 
+                    <tr> 
+                        <td>Almacenamiento</td> 
+                        <td>128GB - 1TB</td> 
+                        <td>128GB - 256GB</td> 
+                        <td>128GB - 256GB</td> 
+                        <td>64GB - 128GB</td> 
+                    </tr> 
+                    <tr> 
+                        <td>Cámara Principal</td> 
+                        <td>Triple 12MP</td> 
+                        <td>Triple 50MP+10MP+12MP</td> 
+                        <td>50MP + 12MP</td> 
+                        <td>50MP + 8MP + 2MP + 2MP</td> 
+                    </tr> 
+                    <tr> 
+                        <td>Batería</td> 
+                        <td>3095 mAh</td> 
+                        <td>3700 mAh</td> 
+                        <td>4614 mAh</td> 
+                        <td>5000 mAh</td> 
+                    </tr> 
+                    <tr> 
+                        <td>Precio</td> 
+                        <td>€1.149,00</td> 
+                        <td>€899,00</td> 
+                        <td>€599,00</td> 
+                        <td>€229,00</td> 
+                    </tr> 
+                </tbody> 
+            </table> 
+        </div> 
+    </section> 
+ 
+    <!-- Sección de contacto --> 
+    <section class="contact" id="contact"> 
+        <div class="container"> 
+            <h2 class="section-title">Contacto</h2> 
+            <div class="contact-grid"> 
+                <div class="contact-info"> 
+                    <h3>Información de Contacto</h3> 
+                    <p><i class="fas fa-map-marker-alt"></i> Calle Tecnología 123, Madrid</p> 
+                    <p><i class="fas fa-phone"></i> +34 91 123 45 67</p> 
+                    <p><i class="fas fa-envelope"></i> info@tecnomovil.com</p> 
+                    <p><i class="fas fa-clock"></i> Lunes a Sábado: 10:00 - 21:00</p> 
+                    <div class="social-icons"> 
+                        <a href="#"><i class="fab fa-facebook-f"></i></a> 
+                        <a href="#"><i class="fab fa-twitter"></i></a> 
+                        <a href="#"><i class="fab fa-instagram"></i></a> 
+                        <a href="#"><i class="fab fa-whatsapp"></i></a> 
+                    </div> 
+                </div> 
+                <div class="contact-form"> 
+                    <h3>Envíanos un mensaje</h3> 
+                    <form id="contactForm"> 
+                        <div class="form-group"> 
+                            <label for="name">Nombre</label> 
+                            <input type="text" id="name" required> 
+                        </div> 
+                        <div class="form-group"> 
+                            <label for="email">Email</label> 
+                            <input type="email" id="email" required> 
+                        </div> 
+                        <div class="form-group"> 
+                            <label for="message">Mensaje</label> 
+                            <textarea id="message" required></textarea> 
+                        </div> 
+                        <button type="submit" class="btn">Enviar mensaje</button> 
+                    </form> 
+                </div> 
+            </div> 
+        </div> 
+    </section> 
+ 
+    <!-- Footer --> 
+    <footer> 
+        <div class="container"> 
+            <div class="footer-content"> 
+                <div class="footer-section"> 
+                    <h3>Sobre Nosotros</h3> 
+                    <p>TecnoMóvil es tu tienda de confianza para los últimos modelos de smartphones con los 
+mejores precios y servicio postventa.</p> 
+                </div> 
+                <div class="footer-section"> 
+                    <h3>Enlaces Rápidos</h3> 
+                    <ul class="footer-links"> 
+                        <li><a href="#">Inicio</a></li> 
+                        <li><a href="#products">Productos</a></li> 
+                        <li><a href="#comparison">Comparar</a></li> 
+                        <li><a href="#offers">Ofertas</a></li> 
+                        <li><a href="#contact">Contacto</a></li> 
+                    </ul> 
+                </div> 
+                <div class="footer-section"> 
+                    <h3>Soporte</h3> 
+                    <ul class="footer-links"> 
+                        <li><a href="#">FAQ</a></li> 
+                        <li><a href="#">Envíos y Devoluciones</a></li> 
+                        <li><a href="#">Garantía</a></li> 
+                        <li><a href="#">Términos y Condiciones</a></li> 
+                        <li><a href="#">Política de Privacidad</a></li> 
+                    </ul> 
+                </div> 
+            </div> 
+            <div class="copyright"> 
+                <p>&copy; 2023 TecnoMóvil - Todos los derechos reservados</p> 
+            </div> 
+        </div> 
+    </footer> 
+ 
+    <!-- Botón de scroll to top --> 
+    <div class="scroll-top"> 
+        <i class="fas fa-arrow-up"></i> 
+    </div> 
+ 
+    <script> 
+        // Filtrado de productos 
+        document.addEventListener('DOMContentLoaded', function() { 
+            const filterButtons = document.querySelectorAll('.filter-btn'); 
+            const productCards = document.querySelectorAll('.product-card'); 
+             
+            filterButtons.forEach(button => { 
+                button.addEventListener('click', () => { 
+                    // Remover clase active de todos los botones 
+                    filterButtons.forEach(btn => btn.classList.remove('active')); 
+                    // Añadir clase active al botón clickeado 
+                    button.classList.add('active'); 
+                     
+                    const filter = button.getAttribute('data-filter'); 
+                     
+                    productCards.forEach(card => { 
+                        if (filter === 'all' || card.getAttribute('data-category') === filter) { 
+                            card.style.display = 'block'; 
+                        } else { 
+                            card.style.display = 'none'; 
+                        } 
+                    }); 
+                }); 
+            }); 
+             
+            // Scroll to top button 
+            const scrollButton = document.querySelector('.scroll-top'); 
+             
+            window.addEventListener('scroll', () => { 
+                if (window.pageYOffset > 300) { 
+                    scrollButton.classList.add('active'); 
+                } else { 
+                    scrollButton.classList.remove('active'); 
+                } 
+            }); 
+             
+            scrollButton.addEventListener('click', () => { 
+                window.scrollTo({ 
+                    top: 0, 
+                    behavior: 'smooth' 
+                }); 
+            }); 
+             
+            // Form submission 
+            const contactForm = document.getElementById('contactForm'); 
+             
+            contactForm.addEventListener('submit', function(e) { 
+                e.preventDefault(); 
+                alert('¡Gracias por tu mensaje! Te contactaremos pronto.'); 
+                contactForm.reset(); 
+            }); 
+             
+            // Smooth scrolling for anchor links 
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => { 
+                anchor.addEventListener('click', function(e) { 
+                    e.preventDefault(); 
+                     
+                    const targetId = this.getAttribute('href'); 
+                    if (targetId === '#') return; 
+                     
+                    const targetElement = document.querySelector(targetId); 
+                    if (targetElement) { 
+                        window.scrollTo({ 
+                            top: targetElement.offsetTop - 80, 
+                            behavior: 'smooth' 
+                        }); 
+                    } 
+                }); 
+            }); 
+        }); 
+    </script> 
+</body> 
+</html> 
